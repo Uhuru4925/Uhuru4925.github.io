@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState , useEffect, useRef} from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
@@ -150,11 +150,19 @@ export default function PortfolioView({ repos }: { repos: Repo[] }) {
   const [activeNav, setActiveNav] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+const yearRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (yearRef.current) {
+      yearRef.current.textContent = String(new Date().getFullYear());
+    }
+  }, []);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24 });
 
   const displayProjects = repos.length > 0 ? repos : fallbackProjects;
-
+  
   return (
     <div className="min-h-screen bg-[#0b0b0b] text-neutral-100">
       {/* Top Animated Scroll Progress Bar */}
@@ -596,8 +604,8 @@ export default function PortfolioView({ repos }: { repos: Repo[] }) {
         </motion.div>
       </section>
 
-      <footer className="text-center py-7 px-[6%] border-t border-white/[0.08] text-xs text-neutral-500">
-        © {new Date().getFullYear()} Gracious Khonje. Built with Next.js, Tailwind &amp; Motion.
+     <footer className="text-center py-7 px-[6%] border-t border-white/[0.08] text-xs text-neutral-500">
+        © <span ref={yearRef}>2026</span> Gracious Khonje. Built with Next.js, Tailwind &amp; Motion.
       </footer>
     </div>
   );
